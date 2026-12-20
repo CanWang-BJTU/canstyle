@@ -2,6 +2,8 @@
 
 **给中文学术汇报和答辩用的 Codex PPT 排版技能。** 把报告、原图或已有 PPT 交给 Codex，选一种风格，就能按同一套规则安排标题、公式、图表和结论。页数、章节、学校标识与保存位置由你决定。
 
+**安装一次，模板和素材一起就位。** 技能内含两套可编辑的 PPTX、两套空白页框、11 款图标、配图和四张版式预览。输入 `$canstyle 用学术线条风做答辩 PPT` 或 `$canstyle 用学术简约风做文献汇报`，Codex 就能从本地读取对应模板。
+
 | 学术简约风 | 学术线条风 |
 | :--- | :--- |
 | [![学术简约风 · 桥梁监测课题的封面、目录、曲线和公式示例](docs/images/minimal.jpg)](docs/images/minimal.jpg) | [![学术线条风 · 磁浮悬浮系统的封面、目录、模型和仿真示例](docs/images/linework.jpg)](docs/images/linework.jpg) |
@@ -16,7 +18,30 @@
 $skill-installer install https://github.com/CanWang-BJTU/canstyle/tree/main/skills/canstyle
 ```
 
-也可以在仓库首页选择 **Code → Download ZIP**。解压后找到 [skills/canstyle](skills/canstyle) 文件夹，确认其中有 `SKILL.md` 和 `references`。把这个文件夹交给 Codex，告诉它“请把这个文件夹安装为个人技能 canstyle”。更多安装方法见 [OpenAI 技能安装说明](https://github.com/openai/skills#installing-a-skill)。
+也可以在仓库首页选择 **Code → Download ZIP**。解压后找到 [skills/canstyle](skills/canstyle) 文件夹，确认其中有 `SKILL.md`、`references` 和 `assets`。把整个文件夹交给 Codex，告诉它“请把这个文件夹连同所有子目录安装为个人技能 canstyle”。更多安装方法见 [OpenAI 技能安装说明](https://github.com/openai/skills#installing-a-skill)。
+
+**之前安装过纯文字版？** 如果安装目录中没有 `assets`，先把原来的 `canstyle` 文件夹备份到技能目录之外，再运行上方安装命令。已自行修改过的规则可以对照备份保留。
+
+## 模板和素材在哪里
+
+安装后，以下文件都位于技能自身的 [assets 文件夹](skills/canstyle/assets)。日常使用时直接输入风格名称即可，也可以点开链接下载 PPTX，用 PowerPoint 手动编辑。
+
+| 文件 | 内容 | 适合怎样使用 |
+| --- | --- | --- |
+| [学术简约风 PPTX](skills/canstyle/assets/minimal.pptx) | 33 页，可编辑的标题、正文、表格、公式示例及图表占位符 | 第 3 页三图并排，第 21 页左图右文，第 31 页推导和表格 |
+| [学术线条风 PPTX](skills/canstyle/assets/linework.pptx) | 26 页，蓝色标题条、虚线框、结论箭头、图表占位符 | 第 6 页左图右公式，第 9 页通栏，第 15 页双图，第 20 页曲线与指标 |
+| [五章页框](skills/canstyle/assets/frame-5.pptx) · [六章页框](skills/canstyle/assets/frame-6.pptx) | 封面、分章导航、空白正文和结束页 | 从空白母版起稿，按实际章节增删 |
+| [高铁图](skills/canstyle/assets/train.jpg) · [桥梁图](skills/canstyle/assets/bridge.png) · [要点箭头](skills/canstyle/assets/10_要点指示.svg) | 目录和背景图片、11 款 PNG 与 SVG 图标、两种校徽图片 | 可按用途调用，学校标识按实际归属选用 |
+
+预览图展示两份案例填入内容后的效果。可编辑模板保留对应版式，原始研究图和数据已换成占位符。使用时请替换示例公式、表格、标题与署名，填写自己的研究结果。
+
+```text
+$canstyle 用内置学术线条风模板，以第 3 页为参考，把我提供的实物图、结构图和模型图分三栏排版。使用配套的要点箭头，保留图片比例。
+```
+
+```text
+$canstyle 用内置五章页框和高铁目录图，正文按学术简约风排版。使用我提供的学校标识，统一替换封面、页眉和结束页中的校徽。
+```
 
 ## 第一次使用
 
@@ -122,13 +147,13 @@ $canstyle 保持已选风格，逐页按放映尺寸检查。优先处理图太�
 
 ## 使用提示
 
-- **想沿用自己的学校模板？** 请同时附上母版或一份现有 PPT。示例中的校标、列车照片和课程名称只用于展示版式，安装包里没有学校母版或原始作业。
+- **想沿用自己的学校模板？** 请附上母版或一份现有 PPT，并说明保留哪些元素。内置页框沿用北京交通大学示例风格，其他学校可替换或移除校标。使用图片与校标时请遵守相应的授权和使用规范。
 - **没有选风格？** 修改已有文件时优先沿用原设计。新稿可让 Codex 根据材料选择一种主风格。
 - **曲线放大后仍然模糊？** 尽量提供矢量图、高清原图或可重绘的数据。只有低分辨率截图时，可以把复杂图单独放一页。
 - **找不到技能或提示已安装？** 先确认安装的是直接包含 [SKILL.md](skills/canstyle/SKILL.md) 的文件夹。已有同名自定义版本时，先备份自己的改动，再决定是否更新。
 
 ## 分享与反馈
 
-这是个人整理的排版规则。预览图保留原课题标题，使用示例署名。学校标识仅供展示，项目与相关学校没有官方隶属关系。
+这是个人整理的模板与排版规则。预览图保留原课题标题，使用示例署名。学校标识仅供展示，项目与相关学校没有官方隶属关系。
 
 欢迎在 [Issues](https://github.com/CanWang-BJTU/canstyle/issues) 反馈排版问题。请注明使用的风格、页面类型和期望效果，附图前请遮去姓名、学号及未公开数据。
